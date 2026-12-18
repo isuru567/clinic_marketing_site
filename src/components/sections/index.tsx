@@ -4,6 +4,7 @@ import { features, solutions, faqs } from "@/lib/content";
 import { site } from "@/config/site";
 import { Heading, Photo, Reveal } from "@/components/ui";
 import Dashboard from "./Dashboard";
+import Accordion from "@/components/ui/accordion";
 
 export function Hero() {
   return <section className="section bg-gradient-to-b from-light to-page">
@@ -53,5 +54,5 @@ export function CTA() {
   return <section className="bg-gradient-to-r from-navy to-primary py-16 text-center text-page"><div className="wrap"><h2 className="text-3xl font-bold">Ready to Transform Your Clinic?</h2><p className="my-4">Discover how our clinic management system can simplify your daily operations.</p><Link href="/request-demo" className="btn-alt">Request a Demo</Link></div></section>;
 }
 export function FAQ({ as }: { as?: "h1" }) {
-  return <section className="section"><div className="wrap max-w-3xl"><Heading as={as} title="Frequently Asked Questions" />{faqs.map(([q, a]) => <details key={q} name="faq" className="border-b border-line py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-muted">{a}</p></details>)}</div></section>;
+  return <section className="section"><div className="wrap max-w-3xl"><Heading as={as} title="Frequently Asked Questions" /><Accordion items={faqs} /></div></section>;
 }
