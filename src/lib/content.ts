@@ -1,7 +1,7 @@
 import { Calendar, Users, Stethoscope, FolderHeart, Pill, CreditCard, FlaskConical, Store, UserCog, BarChart3 } from "lucide-react";
 import { site } from "@/config/site";
 
-export const nav = [["Home", "/"], ["Features", "/features"], ["Solutions", "/solutions"], ["Pricing", "/pricing"], ["About", "/about"], ["FAQ", "/faq"], ["Contact", "/contact"]] as const;
+export const nav = [["Home", "/"], ["Features", "/features"], ["Solutions", "/solutions"], ["Pricing", "/pricing"], ["Blog", "/blog"], ["About", "/about"], ["FAQ", "/faq"], ["Contact", "/contact"]] as const;
 
 export const features = [
   { icon: Calendar, title: "Appointment Scheduling", text: "Book, reschedule and track visits for every doctor." },
