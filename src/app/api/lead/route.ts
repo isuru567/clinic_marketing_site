@@ -24,9 +24,25 @@ export async function POST(req: Request) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: MAIL_FROM || "onboarding@resend.dev", to: MAIL_TO, reply_to: lead.email, subject: `New ${type} request from ${lead.name}`, text: keys.map(k => `${k}: ${lead[k] || "-"}`).join("\n") }),
+      body: JSON.stringify({
+        from: MAIL_FROM || "onboarding@resend.dev",
+        to: MAIL_TO,
+        reply_to: lead.email,
+        subject: `New ${type} request from ${lead.name}`,
+        text: `New ${type === "demo" ? "demo request" : "contact message"} received.
+
+         Name: ${lead.name}
+         Email: ${lead.email}
+         Phone: ${lead.phone}
+         ${type === "demo" ? `Country: ${lead.country}
+         Clinic: ${lead.clinic_name} (${lead.clinic_type})
+         Doctors: ${lead.doctors}
+          ` : ""}
+         Message:
+            ${lead.message || "-"}`,
+      }),
     }).catch(() => null);
-    if (!res?.ok) console.error("Email failed", res?.status);
+    if (!res?.ok) console.error("Email failed", res?.status, await res?.text());
   } else console.warn("Email not configured; lead saved only.");
 
   return reply("Thank you. We received your request.");
