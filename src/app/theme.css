@@ -1,0 +1,14 @@
+/* සියලුම පාට වෙනස් කරන්නේ මේ file එකෙන් පමණයි */
+@theme {
+  --color-primary: #1D7CB7;
+  --color-navy: #0D2948;
+  --color-secondary: #268FCB;
+  --color-light: #EAF5FC;
+  --color-page: #FFFFFF;
+  --color-section: #F5F9FC;
+  --color-ink: #142C46;
+  --color-muted: #64748B;
+  --color-line: #E3EDF5;
+  --color-success: #16A085;
+  --color-danger: #C0392B;
+}

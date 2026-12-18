@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "./theme.css";
+html { scroll-behavior: smooth; }
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans), sans-serif; overflow-x: hidden; }
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5; }
+  .section { @apply py-20; }
+  .card { @apply rounded-2xl border border-line bg-page p-6 transition hover:-translate-y-1 hover:shadow-lg; }
+  .btn { @apply inline-block rounded-xl bg-primary px-6 py-3 font-semibold text-page transition hover:bg-navy disabled:opacity-60; }
+  .btn-alt { @apply inline-block rounded-xl border border-line bg-page px-6 py-3 font-semibold text-primary transition hover:bg-light; }
+  .field { @apply mt-1 w-full rounded-xl border border-line bg-page px-4 py-3; }
+}
