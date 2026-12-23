@@ -15,7 +15,7 @@ export function Hero() {
       <div className="mt-8 flex flex-wrap gap-3"><Link href="/request-demo" className="btn">Request a Demo</Link><Link href="/features" className="btn-alt">Explore Features</Link></div>
       <ul className="mt-8 flex flex-wrap gap-5 text-sm">{["Secure & Reliable", "Cloud Based", "Easy to Use"].map(x => <li key={x} className="flex gap-1"><Check size={18} className="text-success" />{x}</li>)}</ul>
     </Reveal><Reveal>
-      <Photo src={site.images.doctor} alt="Doctor in a clinic" className="ml-auto h-72 w-4/5" />
+      <Photo src={site.images.doctor} alt="Doctor in a clinic" className="ml-auto h-72 w-4/5" eager />
       <div className="relative -mt-20 mr-4"><Dashboard /></div>
     </Reveal></div>
   </section>;
